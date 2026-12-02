@@ -184,6 +184,8 @@ Read per-image and mean AbsRel and δ < 1.25 for global and regional alignment i
 
 ## Sample demo
 
+<img src="pics/glass_regions.gif" width="100%" alt="Camera trajectory through reconstructed scenes with glass regions highlighted">
+
 <img src="experiments/results/scannetpp_v2/headlines.gif" width="100%" alt="RGB frames and depths rendered from raw-sensor and GlassRecon meshes in three ScanNet++ scenes">
 
 The three panels show the input RGB, the raw-sensor reconstruction depth and the GlassRecon reconstruction depth. Every fifth frame was held out for these comparisons. The complete pipeline above processes the full sequence.
