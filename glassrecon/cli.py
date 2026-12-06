@@ -56,13 +56,18 @@ def build_parser():
     )
 
     live = commands.add_parser(
-        "live", help="Replay RGB-D with online ORB-SLAM3 and nvblox in Viser"
+        "live", help="Replay RGB-D with supplied poses or online ORB-SLAM3 and nvblox in Viser"
     )
     live.add_argument("--dataset", required=True, help="Registered RGB-D sequence directory")
     live.add_argument("--intrinsics", help="Defaults to DATASET/intrinsics.json")
     live.add_argument("--depth-units-per-meter", type=positive_float, required=True)
-    live.add_argument("--orb-python", required=True, help="Python with the ORB-SLAM3 extra")
-    live.add_argument("--orb-vocabulary", required=True, help="ORBvoc.txt")
+    live.add_argument(
+        "--trajectory-source",
+        choices=("orb", "dataset"),
+        help="Initial source: ORB if configured, otherwise DATASET/poses.txt",
+    )
+    live.add_argument("--orb-python", help="Python with the ORB-SLAM3 extra for online tracking")
+    live.add_argument("--orb-vocabulary", help="ORBvoc.txt for online tracking")
     live.add_argument(
         "--fps", type=positive_int, help="Nominal ORB camera rate, inferred by default"
     )

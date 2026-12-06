@@ -1,4 +1,6 @@
 import json
+import sys
+import time
 from concurrent.futures import Future
 from contextlib import nullcontext
 from threading import Event, Thread
@@ -17,23 +19,68 @@ from glassrecon.orb_stream import OrbPose
 def test_replay_starts_fresh_run_and_preserves_original_output(tmp_path, monkeypatch):
     viewer = Mock()
     output = tmp_path / "office"
-    args = SimpleNamespace(output=str(output), autoplay=False, exit_after_run=False)
+    office = tmp_path / "8a20d62ac0"
+    kitchen = tmp_path / "45ba9ea301"
+    for scene in (office, kitchen):
+        scene.mkdir()
+        (scene / "intrinsics.json").touch()
+        for channel in ("rgb", "depth"):
+            (scene / f"{channel}.txt").write_text(f"10 {channel}/frame.png\n")
+    (kitchen / "poses.txt").write_text("10 1 2 3 0 0 0 1\n")
+    vocabulary = tmp_path / "ORBvoc.txt"
+    vocabulary.touch()
+    args = SimpleNamespace(
+        trajectory_source="orb",
+        max_frames=None,
+        orb_python=sys.executable,
+        orb_vocabulary=str(vocabulary),
+        dataset=str(office),
+        intrinsics="office.json",
+        depth_units_per_meter=1000,
+        output=str(output),
+        autoplay=False,
+        exit_after_run=False,
+    )
+    viewer.wait_for_start.return_value = (
+        "Kitchen (45ba9ea301)",
+        "Raw sensor depth",
+        "Dataset reference (poses.txt)",
+    )
+    viewer.wait_for_replay.return_value = (
+        "Office B (8a20d62ac0)",
+        "GlassRecon recovered depth",
+        "ORB-SLAM3 (online)",
+    )
     runs = []
 
-    def replay(settings, observer):
+    def replay(settings, observer, source):
         assert observer is viewer
-        runs.append((settings.output, settings.autoplay))
+        runs.append(
+            (
+                settings.output,
+                settings.dataset,
+                settings.intrinsics,
+                source,
+                settings.trajectory_source,
+            )
+        )
         return {"interrupted": len(runs) == 2}
 
     monkeypatch.setattr(live, "run_live", replay)
     live.serve_live(args, viewer)
-    assert runs == [(str(output), False), (str(output / "replays/run_002"), True)]
+    options = viewer.add_replay_options.call_args.args[3]
+    assert "Dataset reference (poses.txt)" in options["Kitchen (45ba9ea301)"]
+    assert options["Office B (8a20d62ac0)"] == ("ORB-SLAM3 (online)",)
+    assert runs == [
+        (str(output), kitchen, None, "sensor", "dataset"),
+        (str(output / "replays/run_002"), office, "office.json", "glassrecon", "orb"),
+    ]
     viewer.wait_for_replay.assert_called_once_with()
     assert args.output == str(output) and not args.autoplay
 
 
 def prepare_replay(tmp_path, monkeypatch, segment_ids, before_track, predict):
-    # The public dataset contains only calibration, RGB and raw depth.
+    # This fixture starts with calibration, RGB and raw depth.
     dataset = tmp_path / "rgbd"
     for folder in ("rgb", "depth"):
         (dataset / folder).mkdir(parents=True)
@@ -146,6 +193,7 @@ def test_async_tracking_queue_drops_and_segment_flush(tmp_path, monkeypatch):
     monkeypatch.setattr(live, "create_mapper", create_mapper)
     viewer = Mock()
     summary = live.run_live(args, viewer)
+    assert summary["trajectory_source"] == "orb"
     assert summary["processed"] == len(segments)
     assert summary["tracking_unavailable"] == 2
     assert summary["mapping_queue_dropped"] == 3
@@ -154,6 +202,18 @@ def test_async_tracking_queue_drops_and_segment_flush(tmp_path, monkeypatch):
     assert summary["tracked"] == 11
     assert predicted == [0, 1, 2, 3, 4, 5, 10, 11]
     assert integrated == [list(range(6)), [10, 11]]
+
+    # The browser sees every arriving sensor frame, including frames lost by ORB.
+    assert [call.args[2] for call in viewer.on_input_rgbd.call_args_list] == [
+        packet.timestamp for packet in packets
+    ]
+    comparisons = viewer.on_fused_rgbd.call_args_list
+    assert len(comparisons) == summary["integrated"]
+    for call, index in zip(comparisons, [*integrated[0], *integrated[1]], strict=True):
+        rgb, sensor, recovered, stamp = call.args
+        assert stamp == packets[index].timestamp and int(rgb[0, 0, 2]) == index
+        assert sensor[7, 5] == 0
+        np.testing.assert_allclose(recovered, 1.0 + rgb[:, :, 0] * 0.03, atol=1e-4)
 
     first_cloud = next(i for i, call in enumerate(viewer.mock_calls) if call[0] == "update_map")
     assert sum(call[0] == "on_tracking" for call in viewer.mock_calls[:first_cloud]) >= 5
@@ -205,3 +265,94 @@ def test_mapper_error_with_full_queue_reaches_caller(tmp_path, monkeypatch):
     Thread(target=replay, daemon=True).start()
     with pytest.raises(RuntimeError, match="DA3 prediction failed at frame_00"):
         outcome.result(timeout=10)
+
+
+def test_raw_sensor_fuses_masked_metric_measurements_without_da3(tmp_path, monkeypatch):
+    args, packets = prepare_replay(tmp_path, monkeypatch, [0], lambda _: None, None)
+    masks = tmp_path / "rgbd/masks"
+    masks.mkdir()
+    valid = np.full((24, 32), 255, dtype=np.uint8)
+    valid[0, 0] = 0
+    Image.fromarray(valid).save(masks / f"{packets[0].key}.png")
+    monkeypatch.setattr(live, "DA3Worker", Mock(side_effect=AssertionError("unexpected DA3")))
+    mapper = Mock(integrated=1)
+    mapper.metadata.return_value = mapper.export.return_value = {}
+    mapper.point_cloud.return_value = np.ones((1, 3)), np.ones((1, 3))
+    monkeypatch.setattr(live, "create_mapper", lambda *a, **kw: mapper)
+    summary = live.run_live(args, Mock(), "sensor")
+    assert summary["fusion_depth"] == "sensor" and summary["integrated"] == 1
+    _, depth, _ = mapper.integrate.call_args.args
+    assert depth[0, 0] == depth[7, 5] == 0
+    assert depth[4, 3] == pytest.approx(1.09)
+
+
+@pytest.mark.parametrize("depth_source", ["sensor", "glassrecon"])
+def test_dataset_trajectory_fuses_all_exact_camera_poses_without_orb(
+    tmp_path, monkeypatch, depth_source
+):
+    frame_count = 8
+    args, packets = prepare_replay(
+        tmp_path,
+        monkeypatch,
+        [0] * frame_count,
+        lambda _: None,
+        lambda rgb, key: 1.0 + rgb[:, :, 0].astype(np.float32) * 0.05,
+    )
+    # Use the public command line for mapping without an ORB installation.
+    args = build_parser().parse_args(
+        [
+            "live",
+            "--dataset",
+            args.dataset,
+            "--output",
+            args.output,
+            "--trajectory-source",
+            "dataset",
+            "--depth-units-per-meter",
+            "1000",
+            "--model-python",
+            "test-da3",
+            "--alignment-iterations",
+            "1",
+            "--playback-rate",
+            "1000",
+        ]
+    )
+    monkeypatch.setattr(live, "open_orb_poses", Mock(side_effect=AssertionError("unexpected ORB")))
+    if depth_source == "sensor":
+        monkeypatch.setattr(live, "DA3Worker", Mock(side_effect=AssertionError("unexpected DA3")))
+
+    available = [index for index in range(frame_count) if index != 2]
+    quat = np.sqrt(0.5)
+    rows = [[packets[i].timestamp, 8 + i * 0.01, -1, 3.5, 0, 0, quat, quat] for i in available]
+    np.savetxt(tmp_path / "rgbd/poses.txt", rows, fmt="%.17g")
+    poses = []
+    mapper = Mock(integrated=0)
+    mapper.metadata.return_value = mapper.export.return_value = {}
+    mapper.point_cloud.return_value = (np.ones((1, 3)), np.ones((1, 3)))
+
+    def integrate(rgb, depth, pose):
+        # Make fusion slower than playback: every available pose must still be used.
+        time.sleep(0.01)
+        poses.append(pose.copy())
+        mapper.integrated += 1
+
+    mapper.integrate.side_effect = integrate
+    monkeypatch.setattr(live, "create_mapper", lambda *a, **kw: mapper)
+    viewer = Mock()
+    summary = live.run_live(args, viewer, depth_source)
+    assert summary["trajectory_source"] == "dataset"
+    assert summary["processed"] == frame_count and summary["tracking_unavailable"] == 1
+    assert summary["tracked"] == summary["integrated"] == len(available)
+    assert summary["mapping_queue_dropped"] == 0
+    assert [s["segment"] for s in summary["segments"]] == [0]
+    tracks = viewer.on_tracking.call_args_list
+    assert tracks[2].args[3] is None
+    expected_rotation = [[0, -1, 0], [1, 0, 0], [0, 0, 1]]
+    for mapped, index, row in zip(poses, available, rows, strict=True):
+        np.testing.assert_allclose(mapped[:3, :3], expected_rotation, atol=1e-12)
+        np.testing.assert_allclose(mapped[:3, 3], row[1:4])
+        np.testing.assert_allclose(tracks[index].args[3], mapped)
+    for filename in ("trajectory.txt", "fused_trajectory.txt"):
+        exported = np.loadtxt(tmp_path / "out/segment_000" / filename)
+        np.testing.assert_allclose(exported, rows, atol=1e-12)

@@ -27,6 +27,9 @@ glassrecon = "glassrecon.cli:main"
 [tool.setuptools.packages.find]
 include = ["glassrecon*"]
 
+[tool.setuptools.package-data]
+glassrecon = ["scene_views.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = ["mapping: requires Open3D", "nvblox: requires nvblox_torch and a CUDA GPU"]

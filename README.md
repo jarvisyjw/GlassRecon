@@ -4,6 +4,18 @@
 
 ### [Project Page](https://jarvisyjw.github.io/GlassRecon/) | [arXiv](https://arxiv.org/abs/2604.18336) | [Code](https://github.com/jarvisyjw/GlassRecon) | [Dataset (Google Drive)](https://drive.google.com/file/d/1u1ODwddeW04bkQ4oda9vgvbKK8MXTQ5N/view?usp=sharing)
 
+## Sample demo
+
+<img src="pics/glass_regions.gif" width="100%" alt="Camera trajectory through reconstructed scenes with glass regions highlighted">
+
+<img src="experiments/results/scannetpp_v2/headlines.gif" width="100%" alt="RGB frames and depths rendered from raw-sensor and GlassRecon meshes in three ScanNet++ scenes">
+
+The three panels show the input RGB, the raw-sensor reconstruction depth and the GlassRecon reconstruction depth. Every fifth frame was held out for these comparisons. The complete pipeline processes the full sequence.
+
+<img src="experiments/results/scannetpp_v2/apartment_colored_pointclouds.jpg" width="100%" alt="Complete colored point clouds of the apartment from raw sensor depth on the left and GlassRecon depth on the right">
+
+Both apartment point clouds use the same 468 frames, camera poses and nvblox settings. Each panel fits the whole cloud and includes a one-meter scale bar. [Explore the aligned comparisons for all three scenes](https://jarvisyjw.github.io/GlassRecon/#reconstructions).
+
 [![GlassRecon teaser](pics/teaser.jpg)](https://jarvisyjw.github.io/GlassRecon/)
 
 </div>
@@ -16,7 +28,7 @@ GlassRecon turns a relative depth prediction from **DA3-LARGE** into metric dept
 | --- | --- | --- |
 | [Quick Start](#quick-start) | [Apartment mapping demo · 394 MiB](https://drive.google.com/file/d/1nArawK8jakviM-ooHapZceBZi2jVkhqZ/view?usp=drive_link) | Fuse 468 RGB frames and their prepared metric depths using supplied camera poses. |
 | [Complete Pipeline](#complete-pipeline) | [11 ScanNet++ v2 scenes · 1.85 GiB](https://drive.google.com/drive/folders/1M-jf2Qr56rrLEPYK05y3Rt0m7HGCZBFV?usp=sharing) | Predict depth from RGB, align it to sensor depth and reconstruct with supplied poses or ORB-SLAM3 localization. |
-| [Live localization and mapping](#live-localization-and-mapping) | Same 11-scene RGB-D archive | Watch the online ORB-SLAM3 camera trajectory and the growing nvblox point cloud in Viser. |
+| [Live localization and mapping](#live-localization-and-mapping) | Same 11-scene RGB-D archive | Watch nvblox mapping with the ScanNet++ reference trajectory or online ORB-SLAM3 poses in Viser. |
 | [Evaluation](#evaluation) | [GlassRecon.zip · 9.56 GB](https://drive.google.com/file/d/1u1ODwddeW04bkQ4oda9vgvbKK8MXTQ5N/view?usp=sharing) | Evaluate single-image glass depth on 917 annotated indoor RGB-D images. |
 
 The apartment demo and full-scene inputs contain ScanNet++ data. Access is for research collaborators who have signed the [ScanNet++ terms of use](https://scannetpp.mlsg.cit.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf). Users can also [request data from ScanNet++](https://scannetpp.mlsg.cit.tum.de/scannetpp/).
@@ -137,24 +149,30 @@ For an existing SLAM or VIO trajectory, pass `--poses path/to/poses.txt`. Each r
 
 ### Live localization and mapping
 
-Replay an RGB-D recording at its capture timestamps. ORB-SLAM3 estimates each pose from the incoming RGB and raw sensor depth. In parallel, DA3-LARGE predicts relative depth, GlassRecon aligns and refines it over five mapping frames, and nvblox fuses the colored surface. The example uses Office B from the prepared archive and the same three environments as the complete ORB-SLAM3 pipeline. [Data and ORB-SLAM3 setup](docs/scannetpp.md#orb-slam3-setup)
+Replay a recorded RGB-D sequence and choose what you want to show. For a mapping comparison, use the released ScanNet++ camera poses. Each scene’s `poses.txt` contains the mesh-aligned COLMAP trajectory in camera-to-world coordinates. For a live localization demo, ORB-SLAM3 estimates the trajectory from the incoming RGB and raw sensor depth. The Office B example enables both sources and preselects the reference trajectory. [Data and ORB-SLAM3 setup](docs/scannetpp.md#orb-slam3-setup)
 
 ```bash
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 "$NVBLOX_PYTHON" -m glassrecon live \
-  --dataset data/scannetpp/8a20d62ac0 --depth-units-per-meter 1000 \
+  --dataset data/scannetpp/8a20d62ac0 --depth-units-per-meter 1000 --trajectory-source dataset \
   --orb-python "$ORB_PYTHON" --orb-vocabulary "$ORB_VOCABULARY" \
   --model-python "$DA3_PYTHON" --output outputs/office_live --port 8091
 ```
 
-Open the viewer and click **Start replay**. The camera frustum follows the latest pose. The point cloud first appears when five mapping frames have arrived, then refreshes every three fused frames. Drag to orbit, click **Frame scene** to fit the growing map again, or enable **Follow current camera**. Over VS Code Remote SSH, forward port `8091` in the **Ports** panel first. [Open Viser](http://127.0.0.1:8091)
+Choose **Scene**, **Trajectory source** and **Fusion depth**, then click **Start replay**. To isolate the effect of depth recovery, leave the scene and reference trajectory selected and switch between **Raw sensor depth** and **GlassRecon recovered depth** on successive replays. Both use the same camera poses. The reference option reads the selected scene’s `poses.txt` directly. You can omit `--orb-python` and `--orb-vocabulary` for a reference-only demo. To start with online tracking selected, pass `--trajectory-source orb` and both ORB options.
 
-![Live ORB-SLAM3 camera trajectory and growing colored nvblox point cloud in Viser](assets/orb-live-demo.webp)
+The **Live RGB-D** panel shows the incoming RGB and raw sensor depth as soon as replay starts. In GlassRecon mode, DA3 predicts from each mapping RGB frame in memory. As each recovered frame enters nvblox, a second strip shows its RGB, sensor depth and recovered metric depth at the same timestamp. Both depths use the same 0–10 m scale. The five-frame recovery window gives the fused strip a four-mapping-frame lag. Run the live command directly on the prepared RGB-D recording; it computes the recovered depths during playback.
 
-Time-lapse of the Office B replay. The panel shows the latest input and fused timestamps alongside their frame rates.
+The camera frustum follows the latest pose. The first cloud appears after the first fused raw frame or after the GlassRecon window fills, then refreshes every three fused frames. Click a visible surface to set your orbit center, then drag to rotate around it. In older Viser clients, click **Pick orbit center** first. The 11 prepared ScanNet++ scenes each open with a view of an annotated window or glass door. Both depth sources share that camera, and its distance adapts to the 3D canvas width. **Frame scene** restores the scene’s glass view after you orbit. **Follow current camera** follows the tracked pose. Over VS Code Remote SSH, forward port `8091` in the **Ports** panel first. [Open Viser](http://127.0.0.1:8091)
 
-Tracking processes every input frame. When dense fusion falls behind, the two-frame mapping queue keeps the newest waiting frames. The summary reports tracking losses and mapping drops separately. Use `--playback-rate 0.5` for half-speed replay or `--max-frames 60` for a shorter run. Live alignment uses 12 trials per region. Set `--alignment-iterations 100` for the offline fitting budget.
+![Office B from above, with the orange ORB-SLAM3 trajectory and raw and recovered depth maps side by side](assets/orb-live-demo.webp)
 
-Each continuous tracking segment has its own `segment_000/`, `segment_001/`, etc., with `trajectory.txt` for all tracked poses, `fused_trajectory.txt` for the poses used by nvblox, and the resulting `pointcloud.ply` and `mesh.ply`. Online fusion uses the pose available at frame arrival and disables loop closure. For a map built with the final loop-optimized trajectory, use the [complete pipeline](#orb-slam3-localization-and-nvblox-mapping).
+The Office B time-lapse compares raw sensor depth (left) with GlassRecon recovered depth (right) using the same RGB frames, ORB-SLAM3 poses and viewing angle. Look at the windows on the right-hand wall of each room. Raw fusion places points beyond the glass. With GlassRecon, the reconstructed surface follows the window more closely. The closing views show the panes from inside the room, first in color and then as depth rendered from each mesh on a shared meter scale. Click **Frame scene** in the live viewer to return to the oblique overview.
+
+In reference mode, frames are matched to supplied poses by timestamp. Replay waits for mapping when needed, so a slower depth predictor can still process the same input frames. Frames without a matching pose are skipped. In ORB-SLAM3 mode, tracking processes every input frame. When dense fusion falls behind, the two-frame mapping queue keeps the newest waiting frames. The summary reports tracking losses and mapping drops separately. Use `--playback-rate 0.5` for half-speed replay or `--max-frames 60` for a shorter run. Live alignment uses 12 trials per region. Set `--alignment-iterations 100` for the offline fitting budget.
+
+Reference replay uses one map in the supplied coordinate system. In online ORB mode, a loss of tracking breaks the trajectory line. When tracking resumes, Viser keeps the existing cloud and places the new segment in the same view using a time-matched camera pose from the scene’s `poses.txt`. This reference-assisted placement is for display only. If a later segment has no matching reference pose, the viewer keeps the map it can place and the new segment is still exported in its local coordinates.
+
+Each continuous tracking segment has its own `segment_000/`, `segment_001/`, etc., with `trajectory.txt` for all tracked poses, `fused_trajectory.txt` for the poses used by nvblox, and the resulting `pointcloud.ply` and `mesh.ply`. In online ORB mode, fusion uses the pose available at frame arrival and runs with loop closure disabled. For a map built with the final loop-optimized trajectory, use the [complete pipeline](#orb-slam3-localization-and-nvblox-mapping).
 
 The viewer stays open after export. Click **Replay** to start tracking and mapping again. Each repeat writes a fresh result under `replays/run_002/`, `replays/run_003/` and so on. For an unattended single run, pass `--autoplay --exit-after-run`. Use the following command to reopen a saved segment later.
 
@@ -181,18 +199,6 @@ dataset=data/GlassRecon
 ```
 
 Read per-image and mean AbsRel and δ < 1.25 for global and regional alignment in `outputs/benchmark_eval/eval_results.txt`. [Evaluation script](eval.py) · [Original evaluation code](https://github.com/JMamie/GlassRecon)
-
-## Sample demo
-
-<img src="pics/glass_regions.gif" width="100%" alt="Camera trajectory through reconstructed scenes with glass regions highlighted">
-
-<img src="experiments/results/scannetpp_v2/headlines.gif" width="100%" alt="RGB frames and depths rendered from raw-sensor and GlassRecon meshes in three ScanNet++ scenes">
-
-The three panels show the input RGB, the raw-sensor reconstruction depth and the GlassRecon reconstruction depth. Every fifth frame was held out for these comparisons. The complete pipeline above processes the full sequence.
-
-<img src="experiments/results/scannetpp_v2/apartment_colored_pointclouds.jpg" width="100%" alt="Complete colored point clouds of the apartment from raw sensor depth on the left and GlassRecon depth on the right">
-
-Both apartment point clouds use the same 468 frames, camera poses and nvblox settings. Each panel fits the whole cloud and includes a one-meter scale bar. [Explore the aligned comparisons for all three scenes](https://jarvisyjw.github.io/GlassRecon/#reconstructions).
 
 ## License
 
