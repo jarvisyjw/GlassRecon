@@ -30,7 +30,8 @@ def test_metric_depth_requires_meter_units():
 
 
 @pytest.mark.parametrize("provided_pose", [True, False])
-def test_full_pipeline_stage_contract(tmp_path, provided_pose):
+@pytest.mark.parametrize("model", ["da3", "depthpro2"])
+def test_full_pipeline_stage_contract(tmp_path, provided_pose, model):
     dataset = tmp_path / "input"
     dataset.mkdir()
     for name in ["rgb.txt", "depth.txt", "intrinsics.json", "poses.txt"]:
@@ -49,6 +50,8 @@ def test_full_pipeline_stage_contract(tmp_path, provided_pose):
         "--output",
         str(tmp_path / "output"),
     ]
+    if model == "depthpro2":
+        argv += ["--model", model]
     if provided_pose:
         argv += ["--poses", str(dataset / "poses.txt")]
     else:
@@ -63,7 +66,13 @@ def test_full_pipeline_stage_contract(tmp_path, provided_pose):
     predict, mapping = [call.args[0] for call in run.call_args_list]
     assert predict[0] == "/model/python"
     assert predict[predict.index("--image-folder") + 1] == str(dataset / "rgb")
-    assert predict[predict.index("--model-id") + 1] == "depth-anything/DA3-LARGE"
+    assert predict[predict.index("--model") + 1] == model
+    if model == "depthpro2":
+        assert predict[predict.index("--intrinsics") + 1] == str(dataset / "intrinsics.json")
+        assert mapping[mapping.index("--depth-source") + 1] == "predicted"
+    else:
+        assert mapping[mapping.index("--depth-source") + 1] == "aligned"
+        assert mapping[mapping.index("--fusion-policy") + 1] == "multiview"
     assert mapping[0] == "/mapping/python"
     assert mapping[mapping.index("--backend") + 1] == "nvblox"
     assert mapping[mapping.index("--intrinsics") + 1] == str(dataset / "intrinsics.json")
@@ -98,6 +107,8 @@ def test_orb_pipeline_passes_raw_rgbd_to_tracker_and_exact_poses_to_mapping(tmp_
         str(dataset),
         "--model-python",
         "da3-python",
+        "--model",
+        "da3",
         "--output",
         str(output),
         "--depth-units-per-meter",

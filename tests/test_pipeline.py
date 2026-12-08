@@ -215,3 +215,41 @@ def test_sequence_estimates_motion_and_reports_incremental_fusion(tmp_path, trac
     assert trajectory.shape == (8, 8)
     np.testing.assert_allclose(trajectory[-1, 1:4], [0.14, 0, 0], atol=0.05)
     assert json.loads((output / "progress.json").read_text())["integrated"] == 8
+
+
+@pytest.mark.mapping
+def test_metric_cache_fuses_native_depth_without_scale_fit(tmp_path):
+    pytest.importorskip("open3d")
+    from examples.make_synthetic_sequence import make_sequence
+
+    scene = make_sequence(tmp_path / "sequence", frame_count=1)
+    cache = scene / "predictions"
+    (cache / "metadata.json").write_text(json.dumps({"representation": "depth", "unit": "meters"}))
+    depth = np.full((72, 96), 3, dtype=np.float32)
+    depth[:4] = np.inf
+    np.save(cache / "1.000000.npy", depth)
+    output = tmp_path / "map"
+    main(
+        [
+            "reconstruct",
+            "--dataset",
+            str(scene),
+            "--intrinsics",
+            str(scene / "intrinsics.json"),
+            "--model",
+            "cached",
+            "--prediction-dir",
+            str(cache),
+            "--output",
+            str(output),
+            "--pose-source",
+            "file",
+            "--pose-file",
+            str(scene / "groundtruth.txt"),
+            "--save-depths",
+        ]
+    )
+    saved = np.load(output / "metric_depths" / "1.000000.npy")
+    np.testing.assert_array_equal(saved[:4], 0)
+    np.testing.assert_array_equal(saved[4:], 3)
+    assert json.loads((output / "summary.json").read_text())["depth_source"] == "predicted"

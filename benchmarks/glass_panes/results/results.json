@@ -1,0 +1,539 @@
+{
+  "c0f5742640": {
+    "name": "Apartment",
+    "selection": {
+      "source_frame": "frame_003190",
+      "source_roi": [
+        264,
+        32,
+        390,
+        165
+      ],
+      "fused_frames": [
+        "frame_003080",
+        "frame_003090",
+        "frame_003100",
+        "frame_003110",
+        "frame_003130",
+        "frame_003140",
+        "frame_003150",
+        "frame_003160",
+        "frame_003180",
+        "frame_003190",
+        "frame_003200",
+        "frame_003210",
+        "frame_003230",
+        "frame_003240",
+        "frame_003250",
+        "frame_003260",
+        "frame_003280",
+        "frame_003290",
+        "frame_003300",
+        "frame_003310",
+        "frame_003330",
+        "frame_003340",
+        "frame_003350",
+        "frame_003360"
+      ],
+      "heldout_frames": [
+        "frame_003070",
+        "frame_003120",
+        "frame_003170",
+        "frame_003220",
+        "frame_003270",
+        "frame_003320"
+      ]
+    },
+    "meshes": {
+      "da3": "c0f5742640/da3/mesh.ply",
+      "buffered": "c0f5742640/buffered/mesh.ply",
+      "unbuffered": "c0f5742640/unbuffered/mesh.ply"
+    },
+    "views": {
+      "frame_003070": {
+        "n": 246,
+        "shared": 165,
+        "mae": {
+          "da3": 6.263819694519043,
+          "buffered": 374.7199401855469,
+          "unbuffered": 434.4293212890625
+        }
+      },
+      "frame_003120": {
+        "n": 277,
+        "shared": 219,
+        "mae": {
+          "da3": 7.683414936065674,
+          "buffered": 196.63638305664062,
+          "unbuffered": 231.69818115234375
+        }
+      },
+      "frame_003170": {
+        "n": 196,
+        "shared": 111,
+        "mae": {
+          "da3": 5.828840732574463,
+          "buffered": 414.26983642578125,
+          "unbuffered": 483.3551940917969
+        }
+      },
+      "frame_003220": {
+        "n": 184,
+        "shared": 144,
+        "mae": {
+          "da3": 10.480839729309082,
+          "buffered": 432.7764587402344,
+          "unbuffered": 470.73431396484375
+        }
+      },
+      "frame_003270": {
+        "n": 214,
+        "shared": 162,
+        "mae": {
+          "da3": 9.282428741455078,
+          "buffered": 379.1221008300781,
+          "unbuffered": 385.5169372558594
+        }
+      },
+      "frame_003320": {
+        "n": 54,
+        "shared": 19,
+        "mae": {
+          "da3": 4.527604103088379,
+          "buffered": 373.06109619140625,
+          "unbuffered": 343.3711853027344
+        }
+      }
+    },
+    "start": "frame_003120",
+    "metrics": {
+      "da3": {
+        "mesh": {
+          "reference_pixels": 701530,
+          "compared_pixels": 681019,
+          "coverage": 0.9707624763017975,
+          "mae_m": 0.081930786117809,
+          "rmse_m": 0.1372409207696972,
+          "abs_rel": 0.04420363282830541
+        },
+        "pane": {
+          "reference_pixels": 1171,
+          "compared_pixels": 1171,
+          "coverage": 1.0,
+          "mae_m": 0.08034456651705539,
+          "rmse_m": 0.09308021726571038,
+          "abs_rel": 0.039806456725962995
+        },
+        "common_pane": {
+          "reference_pixels": 820,
+          "compared_pixels": 820,
+          "coverage": 1.0,
+          "mae_m": 0.0788075418007083,
+          "rmse_m": 0.09143595561552391,
+          "abs_rel": 0.03930043511165667
+        }
+      },
+      "buffered": {
+        "mesh": {
+          "reference_pixels": 701530,
+          "compared_pixels": 684646,
+          "coverage": 0.975932604450273,
+          "mae_m": 0.25818941946024065,
+          "rmse_m": 0.5491919875966766,
+          "abs_rel": 0.13802176122384074
+        },
+        "pane": {
+          "reference_pixels": 1171,
+          "compared_pixels": 1010,
+          "coverage": 0.8625106746370623,
+          "mae_m": 3.5134675095577053,
+          "rmse_m": 3.783844404228418,
+          "abs_rel": 1.6950792340314365
+        },
+        "common_pane": {
+          "reference_pixels": 820,
+          "compared_pixels": 820,
+          "coverage": 1.0,
+          "mae_m": 3.4353884416382487,
+          "rmse_m": 3.7433067660517825,
+          "abs_rel": 1.654065129738595
+        }
+      },
+      "unbuffered": {
+        "mesh": {
+          "reference_pixels": 701530,
+          "compared_pixels": 683685,
+          "coverage": 0.9745627414365744,
+          "mae_m": 0.2591331820494009,
+          "rmse_m": 0.5514260481699977,
+          "abs_rel": 0.13921502302245428
+        },
+        "pane": {
+          "reference_pixels": 1171,
+          "compared_pixels": 871,
+          "coverage": 0.7438087105038429,
+          "mae_m": 3.8003708381466694,
+          "rmse_m": 4.183570145988596,
+          "abs_rel": 1.8269502391304442
+        },
+        "common_pane": {
+          "reference_pixels": 820,
+          "compared_pixels": 820,
+          "coverage": 1.0,
+          "mae_m": 3.8151061713695524,
+          "rmse_m": 4.201725080481605,
+          "abs_rel": 1.8328389505668283
+        }
+      }
+    }
+  },
+  "791a5c253d": {
+    "name": "Conference room",
+    "selection": {
+      "source_frame": "frame_002180",
+      "source_roi": [
+        332,
+        111,
+        375,
+        182
+      ],
+      "fused_frames": [
+        "frame_002000",
+        "frame_002010",
+        "frame_002030",
+        "frame_002040",
+        "frame_002060",
+        "frame_002070",
+        "frame_002080",
+        "frame_002090",
+        "frame_002110",
+        "frame_002130",
+        "frame_002140",
+        "frame_002150",
+        "frame_002180",
+        "frame_002190",
+        "frame_002200",
+        "frame_002210",
+        "frame_002230",
+        "frame_002240",
+        "frame_002250",
+        "frame_002260",
+        "frame_002280",
+        "frame_002290",
+        "frame_002300",
+        "frame_002310"
+      ],
+      "heldout_frames": [
+        "frame_001990",
+        "frame_002050",
+        "frame_002100",
+        "frame_002170",
+        "frame_002220",
+        "frame_002270"
+      ]
+    },
+    "meshes": {
+      "da3": "791a5c253d/da3/mesh.ply",
+      "buffered": "791a5c253d/buffered/mesh.ply",
+      "unbuffered": "791a5c253d/unbuffered/mesh.ply"
+    },
+    "views": {
+      "frame_002050": {
+        "n": 3444,
+        "shared": 3437,
+        "mae": {
+          "da3": 13.637455940246582,
+          "buffered": 10.623428344726562,
+          "unbuffered": 17.3739013671875
+        }
+      },
+      "frame_002100": {
+        "n": 2538,
+        "shared": 2535,
+        "mae": {
+          "da3": 15.295435905456543,
+          "buffered": 12.296865463256836,
+          "unbuffered": 19.73647117614746
+        }
+      },
+      "frame_002170": {
+        "n": 2644,
+        "shared": 2643,
+        "mae": {
+          "da3": 15.3123140335083,
+          "buffered": 12.264386177062988,
+          "unbuffered": 19.27704429626465
+        }
+      },
+      "frame_002220": {
+        "n": 3860,
+        "shared": 3860,
+        "mae": {
+          "da3": 13.201128959655762,
+          "buffered": 10.639253616333008,
+          "unbuffered": 16.308326721191406
+        }
+      }
+    },
+    "start": "frame_002220",
+    "metrics": {
+      "da3": {
+        "mesh": {
+          "reference_pixels": 1010504,
+          "compared_pixels": 960011,
+          "coverage": 0.9500318652870251,
+          "mae_m": 0.13518944722456688,
+          "rmse_m": 0.27346211851603514,
+          "abs_rel": 0.06804288182247245
+        },
+        "pane": {
+          "reference_pixels": 12486,
+          "compared_pixels": 12486,
+          "coverage": 1.0,
+          "mae_m": 0.14195611702981484,
+          "rmse_m": 0.14534156107360402,
+          "abs_rel": 0.039515958671025
+        },
+        "common_pane": {
+          "reference_pixels": 12475,
+          "compared_pixels": 12475,
+          "coverage": 1.0,
+          "mae_m": 0.1419420161084804,
+          "rmse_m": 0.14532849676128753,
+          "abs_rel": 0.03951244467855354
+        }
+      },
+      "buffered": {
+        "mesh": {
+          "reference_pixels": 1010504,
+          "compared_pixels": 965232,
+          "coverage": 0.9551985939689501,
+          "mae_m": 0.09977111572078534,
+          "rmse_m": 0.23033851809718453,
+          "abs_rel": 0.05249376686937934
+        },
+        "pane": {
+          "reference_pixels": 12486,
+          "compared_pixels": 12486,
+          "coverage": 1.0,
+          "mae_m": 0.11317802115203134,
+          "rmse_m": 0.11424193517840059,
+          "abs_rel": 0.031571706371741635
+        },
+        "common_pane": {
+          "reference_pixels": 12475,
+          "compared_pixels": 12475,
+          "coverage": 1.0,
+          "mae_m": 0.11316037732279133,
+          "rmse_m": 0.11422354307123414,
+          "abs_rel": 0.0315673346981426
+        }
+      },
+      "unbuffered": {
+        "mesh": {
+          "reference_pixels": 1010504,
+          "compared_pixels": 962974,
+          "coverage": 0.9529640654564455,
+          "mae_m": 0.13152428325277524,
+          "rmse_m": 0.2812511030618611,
+          "abs_rel": 0.06122572730457311
+        },
+        "pane": {
+          "reference_pixels": 12486,
+          "compared_pixels": 12475,
+          "coverage": 0.9991190132948903,
+          "mae_m": 0.1792748882201965,
+          "rmse_m": 0.20241122871813666,
+          "abs_rel": 0.04976251920641683
+        },
+        "common_pane": {
+          "reference_pixels": 12475,
+          "compared_pixels": 12475,
+          "coverage": 1.0,
+          "mae_m": 0.1792748882201965,
+          "rmse_m": 0.20241122871813666,
+          "abs_rel": 0.04976251920641683
+        }
+      }
+    }
+  },
+  "8a20d62ac0": {
+    "name": "Office B",
+    "selection": {
+      "source_frame": "frame_002440",
+      "source_roi": [
+        156,
+        60,
+        224,
+        140
+      ],
+      "heldout_frames": [
+        "frame_002350",
+        "frame_002400",
+        "frame_002450",
+        "frame_002500",
+        "frame_002550",
+        "frame_002600"
+      ],
+      "fused_frames": [
+        "frame_002320",
+        "frame_002330",
+        "frame_002340",
+        "frame_002360",
+        "frame_002370",
+        "frame_002380",
+        "frame_002390",
+        "frame_002410",
+        "frame_002420",
+        "frame_002430",
+        "frame_002440",
+        "frame_002460",
+        "frame_002470",
+        "frame_002480",
+        "frame_002490",
+        "frame_002510",
+        "frame_002520",
+        "frame_002530",
+        "frame_002540",
+        "frame_002560",
+        "frame_002570",
+        "frame_002580",
+        "frame_002590",
+        "frame_002610"
+      ]
+    },
+    "meshes": {
+      "da3": "8a20d62ac0/da3/mesh.ply",
+      "buffered": "8a20d62ac0/buffered/mesh.ply",
+      "unbuffered": "8a20d62ac0/unbuffered/mesh.ply"
+    },
+    "views": {
+      "frame_002350": {
+        "n": 405,
+        "shared": 405,
+        "mae": {
+          "da3": 0.5865774154663086,
+          "buffered": 4.420854568481445,
+          "unbuffered": 9.330008506774902
+        }
+      },
+      "frame_002400": {
+        "n": 357,
+        "shared": 357,
+        "mae": {
+          "da3": 0.5879685878753662,
+          "buffered": 4.549221992492676,
+          "unbuffered": 9.603151321411133
+        }
+      },
+      "frame_002450": {
+        "n": 393,
+        "shared": 393,
+        "mae": {
+          "da3": 0.6077865362167358,
+          "buffered": 4.620147228240967,
+          "unbuffered": 9.748729705810547
+        }
+      },
+      "frame_002500": {
+        "n": 513,
+        "shared": 513,
+        "mae": {
+          "da3": 0.5720592141151428,
+          "buffered": 4.415968894958496,
+          "unbuffered": 9.31380844116211
+        }
+      },
+      "frame_002550": {
+        "n": 679,
+        "shared": 679,
+        "mae": {
+          "da3": 0.5475738048553467,
+          "buffered": 4.144131183624268,
+          "unbuffered": 8.755731582641602
+        }
+      }
+    },
+    "start": "frame_002550",
+    "metrics": {
+      "da3": {
+        "mesh": {
+          "reference_pixels": 866837,
+          "compared_pixels": 850157,
+          "coverage": 0.9807576280200314,
+          "mae_m": 0.05813305012338516,
+          "rmse_m": 0.15933250332678348,
+          "abs_rel": 0.03672549918234026
+        },
+        "pane": {
+          "reference_pixels": 2347,
+          "compared_pixels": 2347,
+          "coverage": 1.0,
+          "mae_m": 0.005758831284632315,
+          "rmse_m": 0.007339941906667257,
+          "abs_rel": 0.002567287031955196
+        },
+        "common_pane": {
+          "reference_pixels": 2347,
+          "compared_pixels": 2347,
+          "coverage": 1.0,
+          "mae_m": 0.005758831284632315,
+          "rmse_m": 0.007339941906667257,
+          "abs_rel": 0.002567287031955196
+        }
+      },
+      "buffered": {
+        "mesh": {
+          "reference_pixels": 866837,
+          "compared_pixels": 849061,
+          "coverage": 0.9794932611321391,
+          "mae_m": 0.04299658752097102,
+          "rmse_m": 0.10480127613617818,
+          "abs_rel": 0.02312953436621705
+        },
+        "pane": {
+          "reference_pixels": 2347,
+          "compared_pixels": 2347,
+          "coverage": 1.0,
+          "mae_m": 0.04392626237808312,
+          "rmse_m": 0.04428418710863309,
+          "abs_rel": 0.019633635698487657
+        },
+        "common_pane": {
+          "reference_pixels": 2347,
+          "compared_pixels": 2347,
+          "coverage": 1.0,
+          "mae_m": 0.04392626237808312,
+          "rmse_m": 0.04428418710863309,
+          "abs_rel": 0.019633635698487657
+        }
+      },
+      "unbuffered": {
+        "mesh": {
+          "reference_pixels": 866837,
+          "compared_pixels": 849696,
+          "coverage": 0.9802258094659089,
+          "mae_m": 0.050330526675174986,
+          "rmse_m": 0.10829559836936196,
+          "abs_rel": 0.026791721022504513
+        },
+        "pane": {
+          "reference_pixels": 2347,
+          "compared_pixels": 2347,
+          "coverage": 1.0,
+          "mae_m": 0.09271987306345357,
+          "rmse_m": 0.09298682624999978,
+          "abs_rel": 0.041433149784042105
+        },
+        "common_pane": {
+          "reference_pixels": 2347,
+          "compared_pixels": 2347,
+          "coverage": 1.0,
+          "mae_m": 0.09271987306345357,
+          "rmse_m": 0.09298682624999978,
+          "abs_rel": 0.041433149784042105
+        }
+      }
+    }
+  }
+}

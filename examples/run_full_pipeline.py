@@ -1,4 +1,4 @@
-"""Run optional ORB-SLAM3 localization, DA3-LARGE prediction and nvblox reconstruction."""
+"""Run optional ORB-SLAM3 localization, offline depth prediction and nvblox reconstruction."""
 
 import argparse
 import math
@@ -19,11 +19,8 @@ def main():
     )
     parser.add_argument("--orb-vocabulary", type=Path, help="ORBvoc.txt for RGB-D localization")
     parser.add_argument("--model-python", required=True)
-    parser.add_argument(
-        "--model-id",
-        default="depth-anything/DA3-LARGE",
-        help="DA3 model ID or local checkpoint directory",
-    )
+    parser.add_argument("--model", choices=["depthpro2", "da3"], default="da3")
+    parser.add_argument("--model-id", help="Model ID or local checkpoint directory")
     parser.add_argument("--mapping-python", default=sys.executable)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--depth-units-per-meter", type=float, default=5000)
@@ -81,9 +78,9 @@ def main():
             "--image-folder",
             str(rgb_folder.resolve()),
             "--model",
-            "da3",
-            "--model-id",
-            args.model_id,
+            args.model,
+            *(["--model-id", args.model_id] if args.model_id else []),
+            *(["--intrinsics", str(intrinsics.resolve())] if args.model == "depthpro2" else []),
             "--device",
             "cuda",
             "--output",
@@ -107,12 +104,10 @@ def main():
         str(predictions),
         "--backend",
         "nvblox",
-        "--alignment",
-        "local",
+        "--depth-source",
+        "predicted" if args.model == "depthpro2" else "aligned",
         "--fusion-policy",
-        "multiview",
-        "--window-size",
-        "5",
+        "replace" if args.model == "depthpro2" else "multiview",
         "--depth-units-per-meter",
         str(args.depth_units_per_meter),
         "--save-depths",

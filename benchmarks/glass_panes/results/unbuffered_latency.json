@@ -1,0 +1,763 @@
+{
+  "summary": {
+    "compute_mean_ms": 13.542880680486428,
+    "response_p50_ms": 13.711180006794166,
+    "response_p95_ms": 14.850636401388329,
+    "lookahead_max": 0
+  },
+  "runs": [
+    {
+      "events": [
+        {
+          "ms": 11.70703800744377,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.074128000880592,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 12.34433198987972,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.056865995167755,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.372058005188592,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 12.803345991414972,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 12.753422997775488,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 14.207593005266972,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.793373000225984,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 12.891313002910465,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 14.157092999084853,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.78063199808821,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 14.532959001371637,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.56446000863798,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.684951001778245,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 15.076512994710356,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.71721200121101,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 14.765607003937475,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 14.719169994350523,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 14.116163001745008,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 14.065349008888006,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 14.299344999017194,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.566542009357363,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 14.4877999991877,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 0.017775993910618126,
+          "outputs": 0,
+          "flush": true
+        }
+      ],
+      "frames": [
+        {
+          "key": "frame_002320",
+          "lookahead": 0,
+          "latency_ms": 11.765192000893876
+        },
+        {
+          "key": "frame_002330",
+          "lookahead": 0,
+          "latency_ms": 13.152664003428072
+        },
+        {
+          "key": "frame_002340",
+          "lookahead": 0,
+          "latency_ms": 12.419172999216244
+        },
+        {
+          "key": "frame_002360",
+          "lookahead": 0,
+          "latency_ms": 13.116315996740013
+        },
+        {
+          "key": "frame_002370",
+          "lookahead": 0,
+          "latency_ms": 13.481058005709201
+        },
+        {
+          "key": "frame_002380",
+          "lookahead": 0,
+          "latency_ms": 12.874592997832224
+        },
+        {
+          "key": "frame_002390",
+          "lookahead": 0,
+          "latency_ms": 12.814396002795547
+        },
+        {
+          "key": "frame_002410",
+          "lookahead": 0,
+          "latency_ms": 14.308385012554936
+        },
+        {
+          "key": "frame_002420",
+          "lookahead": 0,
+          "latency_ms": 13.860336999641731
+        },
+        {
+          "key": "frame_002430",
+          "lookahead": 0,
+          "latency_ms": 12.948390009114519
+        },
+        {
+          "key": "frame_002440",
+          "lookahead": 0,
+          "latency_ms": 14.250853011617437
+        },
+        {
+          "key": "frame_002460",
+          "lookahead": 0,
+          "latency_ms": 13.867369998479262
+        },
+        {
+          "key": "frame_002470",
+          "lookahead": 0,
+          "latency_ms": 14.631879996159114
+        },
+        {
+          "key": "frame_002480",
+          "lookahead": 0,
+          "latency_ms": 13.621746009448543
+        },
+        {
+          "key": "frame_002490",
+          "lookahead": 0,
+          "latency_ms": 13.745034011662938
+        },
+        {
+          "key": "frame_002510",
+          "lookahead": 0,
+          "latency_ms": 15.177170003880747
+        },
+        {
+          "key": "frame_002520",
+          "lookahead": 0,
+          "latency_ms": 13.780503999441862
+        },
+        {
+          "key": "frame_002530",
+          "lookahead": 0,
+          "latency_ms": 14.895303000230342
+        },
+        {
+          "key": "frame_002540",
+          "lookahead": 0,
+          "latency_ms": 14.814091002335772
+        },
+        {
+          "key": "frame_002560",
+          "lookahead": 0,
+          "latency_ms": 14.178559998981655
+        },
+        {
+          "key": "frame_002570",
+          "lookahead": 0,
+          "latency_ms": 14.142954009003006
+        },
+        {
+          "key": "frame_002580",
+          "lookahead": 0,
+          "latency_ms": 14.405199006432667
+        },
+        {
+          "key": "frame_002590",
+          "lookahead": 0,
+          "latency_ms": 13.622287006000988
+        },
+        {
+          "key": "frame_002610",
+          "lookahead": 0,
+          "latency_ms": 14.553796005202457
+        }
+      ]
+    },
+    {
+      "events": [
+        {
+          "ms": 11.75720700121019,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 12.788762993295677,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.25269800145179,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.214853999670595,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 12.890119003714062,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 12.731997994706035,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.187452990678139,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.21421199827455,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.727177007240243,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.337716009118594,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.117049995344132,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 14.216575000318699,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.326688000233844,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.755167005001567,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.62280300236307,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 14.614925006753765,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 14.98375200026203,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.941438010078855,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.526506998459809,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 14.057775988476351,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 14.077704996452667,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.55048299592454,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.677576003829017,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.745927004492842,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 0.015942001482471824,
+          "outputs": 0,
+          "flush": true
+        }
+      ],
+      "frames": [
+        {
+          "key": "frame_002320",
+          "lookahead": 0,
+          "latency_ms": 11.810972995590419
+        },
+        {
+          "key": "frame_002330",
+          "lookahead": 0,
+          "latency_ms": 12.86130299558863
+        },
+        {
+          "key": "frame_002340",
+          "lookahead": 0,
+          "latency_ms": 13.346332998480648
+        },
+        {
+          "key": "frame_002360",
+          "lookahead": 0,
+          "latency_ms": 13.293441996211186
+        },
+        {
+          "key": "frame_002370",
+          "lookahead": 0,
+          "latency_ms": 12.954489007825032
+        },
+        {
+          "key": "frame_002380",
+          "lookahead": 0,
+          "latency_ms": 12.799660995369777
+        },
+        {
+          "key": "frame_002390",
+          "lookahead": 0,
+          "latency_ms": 13.255910002044402
+        },
+        {
+          "key": "frame_002410",
+          "lookahead": 0,
+          "latency_ms": 13.273803997435607
+        },
+        {
+          "key": "frame_002420",
+          "lookahead": 0,
+          "latency_ms": 13.833991004503332
+        },
+        {
+          "key": "frame_002430",
+          "lookahead": 0,
+          "latency_ms": 13.396559006650932
+        },
+        {
+          "key": "frame_002440",
+          "lookahead": 0,
+          "latency_ms": 13.174956999137066
+        },
+        {
+          "key": "frame_002460",
+          "lookahead": 0,
+          "latency_ms": 14.288270001998171
+        },
+        {
+          "key": "frame_002470",
+          "lookahead": 0,
+          "latency_ms": 13.384224992478266
+        },
+        {
+          "key": "frame_002480",
+          "lookahead": 0,
+          "latency_ms": 13.822288005030714
+        },
+        {
+          "key": "frame_002490",
+          "lookahead": 0,
+          "latency_ms": 13.679679002962075
+        },
+        {
+          "key": "frame_002510",
+          "lookahead": 0,
+          "latency_ms": 14.679768006317317
+        },
+        {
+          "key": "frame_002520",
+          "lookahead": 0,
+          "latency_ms": 15.052676986670122
+        },
+        {
+          "key": "frame_002530",
+          "lookahead": 0,
+          "latency_ms": 14.003133997903205
+        },
+        {
+          "key": "frame_002540",
+          "lookahead": 0,
+          "latency_ms": 13.583970998297445
+        },
+        {
+          "key": "frame_002560",
+          "lookahead": 0,
+          "latency_ms": 14.117741986410692
+        },
+        {
+          "key": "frame_002570",
+          "lookahead": 0,
+          "latency_ms": 14.141895997454412
+        },
+        {
+          "key": "frame_002580",
+          "lookahead": 0,
+          "latency_ms": 13.61080700007733
+        },
+        {
+          "key": "frame_002590",
+          "lookahead": 0,
+          "latency_ms": 13.73463700292632
+        },
+        {
+          "key": "frame_002610",
+          "lookahead": 0,
+          "latency_ms": 13.820936001138762
+        }
+      ]
+    },
+    {
+      "events": [
+        {
+          "ms": 11.724094991222955,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 12.396471996908076,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 12.068965006619692,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 12.632750003831461,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.743618997978047,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 12.784405000275001,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.225200993474573,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 14.022275994648226,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 12.9661630053306,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 12.957503990037367,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.933087000623345,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 14.115030004177243,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.175828993553296,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.691359999938868,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.410314000793733,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.909932007663883,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.584810993052088,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 15.038042998639867,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.7276989989914,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.868544003344141,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.681254000402987,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 14.158161997329444,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.627161999465898,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 13.741260991082527,
+          "outputs": 1,
+          "flush": false
+        },
+        {
+          "ms": 0.015918005374260247,
+          "outputs": 0,
+          "flush": true
+        }
+      ],
+      "frames": [
+        {
+          "key": "frame_002320",
+          "lookahead": 0,
+          "latency_ms": 11.777881998568773
+        },
+        {
+          "key": "frame_002330",
+          "lookahead": 0,
+          "latency_ms": 12.453283998183906
+        },
+        {
+          "key": "frame_002340",
+          "lookahead": 0,
+          "latency_ms": 12.12799501081463
+        },
+        {
+          "key": "frame_002360",
+          "lookahead": 0,
+          "latency_ms": 12.688454007729888
+        },
+        {
+          "key": "frame_002370",
+          "lookahead": 0,
+          "latency_ms": 13.82140901114326
+        },
+        {
+          "key": "frame_002380",
+          "lookahead": 0,
+          "latency_ms": 12.848548998590559
+        },
+        {
+          "key": "frame_002390",
+          "lookahead": 0,
+          "latency_ms": 13.292390009155497
+        },
+        {
+          "key": "frame_002410",
+          "lookahead": 0,
+          "latency_ms": 14.114339006482624
+        },
+        {
+          "key": "frame_002420",
+          "lookahead": 0,
+          "latency_ms": 13.02871000370942
+        },
+        {
+          "key": "frame_002430",
+          "lookahead": 0,
+          "latency_ms": 13.014904005103745
+        },
+        {
+          "key": "frame_002440",
+          "lookahead": 0,
+          "latency_ms": 13.996738009154797
+        },
+        {
+          "key": "frame_002460",
+          "lookahead": 0,
+          "latency_ms": 14.224817001377232
+        },
+        {
+          "key": "frame_002470",
+          "lookahead": 0,
+          "latency_ms": 13.23478099948261
+        },
+        {
+          "key": "frame_002480",
+          "lookahead": 0,
+          "latency_ms": 13.757179011008702
+        },
+        {
+          "key": "frame_002490",
+          "lookahead": 0,
+          "latency_ms": 13.483903006999753
+        },
+        {
+          "key": "frame_002510",
+          "lookahead": 0,
+          "latency_ms": 13.969409017590806
+        },
+        {
+          "key": "frame_002520",
+          "lookahead": 0,
+          "latency_ms": 13.661149991094135
+        },
+        {
+          "key": "frame_002530",
+          "lookahead": 0,
+          "latency_ms": 15.132653003092855
+        },
+        {
+          "key": "frame_002540",
+          "lookahead": 0,
+          "latency_ms": 13.78598200972192
+        },
+        {
+          "key": "frame_002560",
+          "lookahead": 0,
+          "latency_ms": 13.928134998423047
+        },
+        {
+          "key": "frame_002570",
+          "lookahead": 0,
+          "latency_ms": 13.736883003730327
+        },
+        {
+          "key": "frame_002580",
+          "lookahead": 0,
+          "latency_ms": 14.216455005225725
+        },
+        {
+          "key": "frame_002590",
+          "lookahead": 0,
+          "latency_ms": 13.687723010662012
+        },
+        {
+          "key": "frame_002610",
+          "lookahead": 0,
+          "latency_ms": 13.800690998323262
+        }
+      ]
+    }
+  ]
+}

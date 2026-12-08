@@ -20,8 +20,9 @@ def positive_int(value):
 
 
 def model_options(parser, cached=True):
+    models = ["depthpro2", "da3", "da2"]
     parser.add_argument(
-        "--model", choices=["da3", "da2", "cached"] if cached else ["da3", "da2"], default="da3"
+        "--model", choices=models + (["cached"] if cached else []), default="da3"
     )
     parser.add_argument("--model-id", help="Hugging Face model ID or local model directory")
     parser.add_argument("--device", default="auto", help="auto, cpu, cuda, cuda:0, ...")
@@ -40,9 +41,10 @@ def model_options(parser, cached=True):
 def build_parser():
     parser = argparse.ArgumentParser(description="Metric scale recovery and RGB-D reconstruction")
     commands = parser.add_subparsers(dest="command", required=True)
-    predict = commands.add_parser("predict", help="Predict relative depth for an RGB folder")
+    predict = commands.add_parser("predict", help="Predict depth for an RGB folder")
     predict.add_argument("--image-folder", required=True)
     predict.add_argument("--output", required=True, help="New or empty output directory")
+    predict.add_argument("--intrinsics", help="Camera JSON for calibrated Depth Pro 2 prediction")
     model_options(predict, cached=False)
 
     loc = commands.add_parser("localize", help="Estimate camera poses using ORB-SLAM3 RGB-D")
@@ -120,9 +122,9 @@ def build_parser():
     model_options(recon)
     recon.add_argument(
         "--depth-source",
-        choices=["aligned", "sensor", "metric"],
-        default="aligned",
-        help="Fuse aligned predictions, raw sensor depth, or prepared metric depth",
+        choices=["aligned", "sensor", "metric", "predicted"],
+        default=None,
+        help="Use predicted for native metric model depth, aligned for sensor-fitted predictions",
     )
     recon.add_argument("--alignment", choices=["local", "global"], default="local")
     recon.add_argument(

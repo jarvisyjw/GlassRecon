@@ -24,7 +24,7 @@ def prepare_output(path):
     return path
 
 
-def _predictor(args):
+def _predictor(args, focal_px=None):
     return create_predictor(
         args.model,
         args.model_id,
@@ -32,6 +32,7 @@ def _predictor(args):
         args.prediction_dir,
         args.prediction_space,
         args.process_res,
+        focal_px=focal_px,
     )
 
 
@@ -46,10 +47,13 @@ def predict_folder(args):
     if len({path.stem for path in paths}) != len(paths):
         raise ValueError("RGB filenames must have unique stems")
     output = prepare_output(args.output)
-    predictor = _predictor(args)
+    camera = CameraIntrinsics.load(args.intrinsics) if args.intrinsics else None
+    predictor = _predictor(args, camera.fx if camera else None)
     write_prediction_metadata(output, predictor, args.model)
     for index, path in enumerate(paths):
         with Image.open(path) as image:
+            if camera and image.size != (camera.width, camera.height):
+                raise ValueError(f"{path}: RGB dimensions must match supplied calibration")
             rgb = np.array(image.convert("RGB"), dtype=np.uint8)
         depth = predictor.predict(rgb, path.stem)
         np.save(output / f"{path.stem}.npy", depth)
@@ -63,6 +67,8 @@ def predict_folder(args):
 
 def reconstruct(args, observer=None):
     intrinsics = CameraIntrinsics.load(args.intrinsics) if args.intrinsics else TUM_INTRINSICS
+    if args.depth_source == "predicted" and args.fusion_policy != "replace":
+        raise ValueError("Native metric prediction requires --fusion-policy replace")
     frames, counts = load_sequence(args.dataset, args.max_time_difference)
     frames = frames[args.start :: args.stride]
     if args.max_frames is not None:
@@ -78,14 +84,6 @@ def reconstruct(args, observer=None):
         print(
             "Single-frame input: geometry will be fused, but no camera motion can be estimated.",
             flush=True,
-        )
-    if observer is not None:
-        observer.configure(
-            intrinsics,
-            len(frames),
-            args.pose_source,
-            args.depth_source,
-            tracking_depth=args.tracking_depth,
         )
     trajectory = PoseTrajectory(args.pose_file) if args.pose_source == "file" else None
     mask_dir = getattr(args, "valid_mask_dir", None)
@@ -111,11 +109,32 @@ def reconstruct(args, observer=None):
         args.odometry_depth_difference,
         backend=getattr(args, "backend", "open3d"),
     )
-    predictor = _predictor(args) if args.depth_source == "aligned" else None
+    predictor = (
+        _predictor(args, intrinsics.fx)
+        if args.depth_source in {None, "predicted", "aligned"}
+        else None
+    )
+    metric_prediction = (
+        getattr(predictor, "unit", None) == "meters" and predictor.representation == "depth"
+    )
+    if args.depth_source is None:
+        args.depth_source = (
+            "predicted" if metric_prediction and args.fusion_policy == "replace" else "aligned"
+        )
+    if args.depth_source == "predicted" and not metric_prediction:
+        raise ValueError("Native fusion requires predictions in meters")
+    if observer is not None:
+        observer.configure(
+            intrinsics,
+            len(frames),
+            args.pose_source,
+            args.depth_source,
+            tracking_depth=args.tracking_depth,
+        )
     window = None
     if predictor is not None and args.fusion_policy == "multiview":
         if predictor.representation != "depth":
-            raise ValueError("Multi-view recovery currently requires DA3 relative depth")
+            raise ValueError("Multi-view recovery requires depth-space predictions")
         window = SlidingWindowRecovery(
             intrinsics,
             WindowConfig(
@@ -227,6 +246,13 @@ def reconstruct(args, observer=None):
                         np.save(output / "predictions" / f"{frame.key}.npy", prediction)
                     if valid is not None:
                         prediction = np.where(valid, prediction, 0)
+                if args.depth_source == "predicted":
+                    depth = np.where(
+                        (prediction >= args.min_depth) & (prediction <= args.max_depth),
+                        prediction,
+                        0,
+                    )
+                elif predictor is not None:
                     try:
                         depth, alignment = recover_metric_depth(
                             prediction, sensor, predictor.representation, config, rng

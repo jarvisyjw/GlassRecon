@@ -41,6 +41,41 @@ def _device(torch, requested):
     return requested
 
 
+class DepthPro2Predictor:
+    representation = "depth"
+    unit = "meters"
+
+    def __init__(self, model_id=None, device="auto", focal_px=None):
+        try:
+            import torch
+            from depth_pro_2 import DepthPro2
+            from depth_pro_2.model import to_normalized_tensor
+        except ImportError as exc:
+            raise ImportError("Install Depth Pro 2 with pip install -e '.[depthpro2]'") from exc
+
+        self.model_id = model_id or "apple/DepthPro2-L"
+        self.device = torch.device(_device(torch, device))
+        precision = torch.bfloat16 if self.device.type == "cuda" else torch.float32
+        model = DepthPro2.from_pretrained(self.model_id, precision=precision, strict=True)
+        if focal_px is None:
+            from depth_pro_2.network.fov import FOVEstimator
+            from huggingface_hub import hf_hub_download
+            from safetensors.torch import load_file
+
+            model.fov = FOVEstimator(precision)
+            model.fov.load_state_dict(
+                load_file(hf_hub_download("apple/DepthPro2-focal", "model.safetensors"))
+            )
+        self.model = model.to(self.device).eval()
+        self.focal_px = focal_px
+        self.transform = to_normalized_tensor
+
+    def predict(self, rgb, key):
+        image = self.transform(rgb, self.device)
+        result = self.model.infer(image, f_px=self.focal_px)
+        return resize_prediction(result["depth"].float().cpu().numpy(), rgb.shape[:2])
+
+
 class DA3Predictor:
     representation = "depth"
 
@@ -94,6 +129,7 @@ class CachedPredictor:
         self.folder = Path(folder)
         path = self.folder / "metadata.json"
         metadata = json.loads(path.read_text()) if path.exists() else {}
+        self.unit = metadata.get("unit")
         recorded = metadata.get("representation")
         if representation == "auto":
             representation = recorded
@@ -116,6 +152,7 @@ def create_predictor(
     prediction_dir=None,
     prediction_space="auto",
     process_res=504,
+    focal_px=None,
 ):
     if model == "cached":
         if prediction_dir is None:
@@ -123,6 +160,8 @@ def create_predictor(
         return CachedPredictor(prediction_dir, prediction_space)
     if prediction_dir is not None or prediction_space != "auto":
         raise ValueError("--prediction-dir/--prediction-space apply only to --model cached")
+    if model == "depthpro2":
+        return DepthPro2Predictor(model_id, device, focal_px)
     if model == "da3":
         return DA3Predictor(model_id, device, process_res)
     if model == "da2":
@@ -139,6 +178,7 @@ def write_prediction_metadata(folder, predictor, model):
                 "model": model,
                 "model_id": predictor.model_id,
                 "representation": predictor.representation,
+                **({"unit": predictor.unit} if getattr(predictor, "unit", None) else {}),
                 "resolution": "original RGB image size",
             },
             indent=2,

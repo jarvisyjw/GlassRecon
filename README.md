@@ -4,6 +4,7 @@
 
 ### [Project Page](https://jarvisyjw.github.io/GlassRecon/) | [arXiv](https://arxiv.org/abs/2604.18336) | [Code](https://github.com/jarvisyjw/GlassRecon) | [Dataset (Google Drive)](https://drive.google.com/file/d/1u1ODwddeW04bkQ4oda9vgvbKK8MXTQ5N/view?usp=sharing)
 
+
 ## Sample demo
 
 <img src="pics/glass_regions.gif" width="100%" alt="Camera trajectory through reconstructed scenes with glass regions highlighted">
@@ -20,7 +21,8 @@ Both apartment point clouds use the same 468 frames, camera poses and nvblox set
 
 </div>
 
-GlassRecon turns a relative depth prediction from **DA3-LARGE** into metric depth using the RGB-D sensor measurements. It refines depth over a five-frame window and fuses the sequence with **nvblox**. Use supplied camera poses or estimate them from raw RGB-D with **ORB-SLAM3**.
+GlassRecon uses **DA3-LARGE** by default for offline prediction and live replay. The reconstruction pipeline turns a relative depth prediction from DA3-LARGE into metric depth using the RGB-D sensor measurements. It refines depth over a five-frame window and fuses the sequence with **nvblox**. Use supplied camera poses or estimate them from raw RGB-D with **ORB-SLAM3**.
+
 
 ## Dataset
 
@@ -77,6 +79,19 @@ python -m pip install -r requirements-da3-cu12.txt
 ```
 
 The commands below use the interpreter paths set above. First inference downloads the DA3-LARGE checkpoint. For an offline run, pass its local directory with `--model-id`. [DA3-LARGE weights](https://huggingface.co/depth-anything/DA3-LARGE)
+
+The [glass pane benchmark](benchmarks/glass_panes/README.md) compares DA3-LARGE and Depth Pro 2-L on the three headline scenes, with laser-reference overlays, held-out errors and frame latency.
+
+### Optional offline Depth Pro 2 setup
+
+In a Python 3.11 or 3.12 environment with a compatible CUDA PyTorch build, install the model adapter and mapping dependencies:
+
+```bash
+uv pip install --python "$NVBLOX_PYTHON" -e '.[depthpro2,mapping]'
+export DEPTHPRO2_PYTHON="$NVBLOX_PYTHON"
+```
+
+Pass `--model depthpro2` to select `apple/DepthPro2-L` for single-frame inference at the RGB resolution. With the full pipeline script, also pass `--model-python "$DEPTHPRO2_PYTHON"`. Pass `--intrinsics` to `predict` for calibrated images. Without calibration, folder prediction downloads the shared focal estimator. Reconstruction uses the horizontal focal length from its camera calibration. Use `--depth-source aligned` to fit the predictions to the sensor. The model weights are licensed for non-commercial research. [Apple model card](https://huggingface.co/apple/DepthPro2)
 
 ### Quick Start
 

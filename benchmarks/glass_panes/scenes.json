@@ -1,0 +1,134 @@
+{
+  "c0f5742640": {
+    "name": "Apartment",
+    "source_frame": "frame_003190",
+    "source_roi": [
+      264,
+      32,
+      390,
+      165
+    ],
+    "fused_frames": [
+      "frame_003080",
+      "frame_003090",
+      "frame_003100",
+      "frame_003110",
+      "frame_003130",
+      "frame_003140",
+      "frame_003150",
+      "frame_003160",
+      "frame_003180",
+      "frame_003190",
+      "frame_003200",
+      "frame_003210",
+      "frame_003230",
+      "frame_003240",
+      "frame_003250",
+      "frame_003260",
+      "frame_003280",
+      "frame_003290",
+      "frame_003300",
+      "frame_003310",
+      "frame_003330",
+      "frame_003340",
+      "frame_003350",
+      "frame_003360"
+    ],
+    "heldout_frames": [
+      "frame_003070",
+      "frame_003120",
+      "frame_003170",
+      "frame_003220",
+      "frame_003270",
+      "frame_003320"
+    ]
+  },
+  "791a5c253d": {
+    "name": "Conference room",
+    "source_frame": "frame_002180",
+    "source_roi": [
+      332,
+      111,
+      375,
+      182
+    ],
+    "fused_frames": [
+      "frame_002000",
+      "frame_002010",
+      "frame_002030",
+      "frame_002040",
+      "frame_002060",
+      "frame_002070",
+      "frame_002080",
+      "frame_002090",
+      "frame_002110",
+      "frame_002130",
+      "frame_002140",
+      "frame_002150",
+      "frame_002180",
+      "frame_002190",
+      "frame_002200",
+      "frame_002210",
+      "frame_002230",
+      "frame_002240",
+      "frame_002250",
+      "frame_002260",
+      "frame_002280",
+      "frame_002290",
+      "frame_002300",
+      "frame_002310"
+    ],
+    "heldout_frames": [
+      "frame_001990",
+      "frame_002050",
+      "frame_002100",
+      "frame_002170",
+      "frame_002220",
+      "frame_002270"
+    ]
+  },
+  "8a20d62ac0": {
+    "name": "Office B",
+    "source_frame": "frame_002440",
+    "source_roi": [
+      156,
+      60,
+      224,
+      140
+    ],
+    "heldout_frames": [
+      "frame_002350",
+      "frame_002400",
+      "frame_002450",
+      "frame_002500",
+      "frame_002550",
+      "frame_002600"
+    ],
+    "fused_frames": [
+      "frame_002320",
+      "frame_002330",
+      "frame_002340",
+      "frame_002360",
+      "frame_002370",
+      "frame_002380",
+      "frame_002390",
+      "frame_002410",
+      "frame_002420",
+      "frame_002430",
+      "frame_002440",
+      "frame_002460",
+      "frame_002470",
+      "frame_002480",
+      "frame_002490",
+      "frame_002510",
+      "frame_002520",
+      "frame_002530",
+      "frame_002540",
+      "frame_002560",
+      "frame_002570",
+      "frame_002580",
+      "frame_002590",
+      "frame_002610"
+    ]
+  }
+}
