@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="assets/project-page.css?v=2" />
-<link rel="stylesheet" href="assets/reconstruction-explorer.css?v=4" />
+<link rel="stylesheet" href="assets/project-page.css?v=4" />
+<link rel="stylesheet" href="assets/reconstruction-explorer.css?v=5" />
 <script defer src="assets/reconstruction-explorer.js?v=3"></script>
 </head>
 <body>
@@ -34,11 +34,12 @@
   <div class="nav-inner">
     <a class="brand" href="#top">Glass<span>Recon</span></a>
     <nav class="nav-links" aria-label="Section navigation">
-      <a href="#results">Results</a>
-      <a href="#reconstructions">Explorer</a>
       <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#real-world">Real world</a>
+      <a href="#navigation">Navigation</a>
       <a href="#dataset">Dataset</a>
-      <a href="#citation">Citation</a>
+      <a href="#citation">BibTeX</a>
     </nav>
     <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -48,65 +49,69 @@
 </header>
 
 <main id="top" tabindex="-1">
-  <header class="wrap hero">
-    <div class="hero-intro">
-      <p class="venue">Best Paper Finalist</p>
-      <p class="venue">IROS 2026</p>
+  <header class="hero">
+    <div class="wrap narrow">
+      <p class="badge">IROS 2026 &nbsp;·&nbsp; <strong>Best Paper Finalist</strong></p>
       <h1>Enhancing Glass Surface Reconstruction via Depth Prior for Robot Navigation</h1>
-      <p id="abstract">An RGB-D camera can measure the room beyond a glass door and leave the door out of the map. GlassRecon uses the RGB image and nearby depth measurements to recover the glass surface.</p>
-    </div>
-    <div class="cta">
-      <a class="btn-primary" href="#reconstructions">Compare scenes <span aria-hidden="true">↓</span></a>
-      <div class="hero-links">
-        <a href="https://arxiv.org/abs/2604.18336">Paper</a>
-        <a href="https://github.com/jarvisyjw/GlassRecon">Code</a>
-        <a href="#dataset">Dataset</a>
+      <p class="authors">
+        <span>Jiamin Zheng<sup>1*</sup></span>
+        <span>Jingwen Yu<sup>1,2*</sup></span>
+        <span>Guangcheng Chen<sup>1</sup></span>
+        <span>Hong Zhang<sup>1†</sup></span>
+      </p>
+      <p class="affil"><span><sup>1</sup>Southern University of Science and Technology</span> <span><sup>2</sup>Hong Kong University of Science and Technology</span></p>
+      <p class="notes"><sup>*</sup>Equal contribution &nbsp; <sup>†</sup>Corresponding author</p>
+      <div class="links">
+        <a class="pill" href="https://arxiv.org/abs/2604.18336">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Paper</a>
+        <a class="pill" href="https://github.com/jarvisyjw/GlassRecon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>Code</a>
+        <a class="pill" href="https://drive.google.com/file/d/1u1ODwddeW04bkQ4oda9vgvbKK8MXTQ5N/view?usp=sharing">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Dataset</a>
+        <a class="pill" href="#video">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 8-6 4 6 4V8z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>Video</a>
       </div>
     </div>
-    <div class="credits">
-      <p class="authors">
-        <span>Jiamin Zheng<sup>*</sup></span> <span>Jingwen Yu<sup>*</sup></span>
-        <span>Guangcheng Chen</span> <span>Hong Zhang<sup>†</sup></span>
-      </p>
-      <p class="affil">Shenzhen Key Laboratory of Robotics and Computer Vision, Southern University of Science and Technology</p>
-      <p class="affil">Jingwen Yu is also with the CKS Robotics Institute, Hong Kong University of Science and Technology.</p>
-      <p class="notes"><sup>*</sup> Equal contribution &nbsp;·&nbsp; <sup>†</sup> Corresponding author</p>
+    <figure class="wrap teaser" id="video">
+      <video controls playsinline preload="metadata" width="3840" height="2160" aria-label="Reconstructions of four indoor scenes with glass, raw sensor versus GlassRecon">
+        <source src="assets/glassrecon_four_scenes_4k.mp4#t=0.5" type="video/mp4" />
+      </video>
+    </figure>
+    <div class="wrap narrow">
+      <p class="tldr">Depth cameras see <em>through</em> glass, so glass doors and windows go missing from the map. GlassRecon fills them back in by aligning a monocular depth prior to the sensor depth around the glass. No training required.</p>
     </div>
   </header>
 
-  <section id="results" class="section tinted" aria-labelledby="rendered-title">
-    <div class="wrap feature-grid">
-      <div class="feature-copy">
-        <h2 id="rendered-title">RGB and rendered depth</h2>
-        <p>Follow the camera through three ScanNet++ scenes. Each RGB frame is paired with depth rendered from the raw-sensor mesh in the middle and the GlassRecon mesh on the right.</p>
-      </div>
+  <section id="method" class="section" aria-labelledby="method-title">
+    <div class="wrap">
+      <h2 id="method-title">Method</h2>
+      <figure class="paper-figure method-figure">
+        <a class="figure-link" href="pics/pipeline.jpg" aria-label="Enlarge the pipeline figure">
+          <img src="pics/pipeline.jpg" width="1503" height="1002" loading="lazy" alt="Pipeline: RGB goes through a depth foundation model; the affine-invariant depth is aligned to sensor depth with RANSAC; aligned metric depth is fused by RGB-D dense mapping." />
+        </a>
+      </figure>
+      <ol class="method-steps" role="list">
+        <li><b>Predict</b> relative depth from RGB with Depth Anything 3.</li>
+        <li><b>Align</b> it to metric scale with RANSAC on local patches of valid sensor depth.</li>
+        <li><b>Fuse</b> the aligned depth into a TSDF map with nvblox.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="results" class="section tinted" aria-labelledby="results-title">
+    <div class="wrap">
+      <h2 id="results-title">Results on ScanNet++</h2>
       <figure class="rendered-depth">
         <a class="figure-link" href="experiments/results/scannetpp_v2/headlines.gif" aria-label="Enlarge the animated RGB and rendered depth comparison">
           <picture>
             <source media="(prefers-reduced-motion: reduce)" srcset="pics/reconstructions/rendered-depth-still.webp" />
-            <img src="experiments/results/scannetpp_v2/headlines.gif" width="800" height="306" fetchpriority="high"
+            <img src="experiments/results/scannetpp_v2/headlines.gif" width="800" height="306" loading="lazy"
               alt="RGB, raw-sensor mesh depth and GlassRecon mesh depth for an apartment, a conference room and an office." />
           </picture>
         </a>
-        <figcaption>Depth runs from purple (0 m) to yellow (6 m and beyond). Black marks rays that missed the mesh.</figcaption>
       </figure>
-    </div>
-    <div class="wrap video-block" id="four-scenes">
-      <h3 class="media-title" id="four-scenes-title">Four-scene reconstruction video</h3>
-      <figure>
-        <video controls playsinline preload="metadata" width="3840" height="2160" style="aspect-ratio: 3840 / 2160" aria-labelledby="four-scenes-title">
-          <source src="assets/glassrecon_four_scenes_4k.mp4" type="video/mp4" />
-        </video>
-        <figcaption><a href="assets/glassrecon_four_scenes_4k.mp4">Open 4K video</a></figcaption>
-      </figure>
-    </div>
-  </section>
 
-  <section id="reconstructions" class="section" aria-labelledby="recon-title">
-    <div class="wrap">
-      <h2 class="section-title" id="recon-title">ScanNet++ Reconstruction Explorer</h2>
-      <p>Choose a scene and drag the divider, or use the arrow keys. Full scene and Glass detail compare colored point clouds. Depth map compares the sensor measurement and the aligned prediction for the Glass detail frame.</p>
-
+      <h3 class="sub" id="reconstructions">Interactive comparison <span class="hint">drag the slider</span></h3>
       <div class="recon-toolbar" id="recon-controls" hidden>
         <fieldset>
           <legend>Scene</legend>
@@ -151,8 +156,8 @@
               </div>
               <span class="recon-missing-depth">No valid depth</span>
             </div>
-            <p>Sensor measurement (left) and GlassRecon’s scale-aligned DA3-LARGE prediction (right) for the same RGB frame, before fusion.
-              <span id="recon-depth-heldout" hidden>The office frame was held out of the reconstruction experiment. Its prediction was generated separately for this view.</span></p>
+            <p>Left: sensor depth. Right: aligned prediction, before fusion.
+              <span id="recon-depth-heldout" hidden>This office frame was held out of the reconstruction run.</span></p>
           </div>
         </div>
         <aside class="recon-readout" aria-label="Selected scene and metrics">
@@ -163,105 +168,79 @@
           <figure class="recon-reference">
             <img id="recon-rgb" width="480" height="320" loading="lazy"
               src="pics/reconstructions/c0f5742640/rgb.webp" alt="RGB input looking toward the apartment's corner windows" />
-            <figcaption>Glass detail · RGB frame <span id="recon-frame">003100</span></figcaption>
+            <figcaption>RGB · frame <span id="recon-frame">003100</span></figcaption>
           </figure>
           <div class="recon-scores">
             <table aria-label="Full-scene reconstruction metrics">
-              <thead><tr><th scope="col">Scene metric</th><th scope="col">Raw</th><th scope="col">Ours</th></tr></thead>
+              <thead><tr><th scope="col"></th><th scope="col">Raw</th><th scope="col">Ours</th></tr></thead>
               <tbody>
                 <tr><th scope="row">F-score @ 5 cm ↑</th><td id="recon-raw-f">40.90%</td><td id="recon-ours-f">68.21%</td></tr>
                 <tr><th scope="row">Held-out MAE ↓</th><td id="recon-raw-mae">8.53 cm</td><td id="recon-ours-mae">8.89 cm</td></tr>
               </tbody>
             </table>
-            <a href="https://github.com/jarvisyjw/GlassRecon/blob/main/docs/scannetpp.md">Run these ScanNet++ scenes</a>
+            <a href="https://github.com/jarvisyjw/GlassRecon/blob/main/docs/scannetpp.md">Reproduce →</a>
           </div>
         </aside>
       </div>
       <p id="recon-status" class="recon-status" role="status"></p>
       <noscript><p>Enable JavaScript to move the divider and choose another scene.</p></noscript>
-      <p class="recon-method" id="recon-method">Both point clouds use the same RGB frames, COLMAP poses and nvblox settings. Each pair of views shares a camera and scale.</p>
+      <p class="recon-method" id="recon-method">Same frames, poses and nvblox settings on both sides.</p>
+
+      <figure class="video-block">
+        <video controls playsinline preload="none" width="1440" height="448"
+          poster="pics/reconstructions/apartment-video-poster.webp" aria-label="Apartment reconstruction: raw depth, global alignment, regional alignment">
+          <source src="experiments/results/scannetpp_v2/pointcloud_videos/c0f5742640.mp4" type="video/mp4" />
+        </video>
+      </figure>
     </div>
   </section>
 
-  <section id="method" class="section tinted" aria-labelledby="method-title">
+  <section id="real-world" class="section" aria-labelledby="real-title">
     <div class="wrap">
-      <h2 id="method-title">Method</h2>
-      <ol class="method-steps" role="list">
-        <li>
-          <h3>Predict relative depth</h3>
-          <p>DA3-LARGE takes each RGB frame and predicts the relative depth of surfaces in the scene.</p>
-        </li>
-        <li>
-          <h3>Recover metric scale</h3>
-          <p>GlassRecon samples patches of valid sensor depth. A RANSAC-based fit selects a scale and shift that agree with measurements across the frame.</p>
-        </li>
-        <li>
-          <h3>Fuse the sequence</h3>
-          <p>In the ScanNet++ runs, GlassRecon refines depth over five frames. nvblox fuses the metric depths and RGB using the supplied COLMAP poses.</p>
-        </li>
-      </ol>
-      <div class="resource-links">
-        <a href="https://github.com/jarvisyjw/GlassRecon#quick-start">Map prepared depth</a>
-        <a href="https://github.com/jarvisyjw/GlassRecon#complete-pipeline">Run the complete pipeline</a>
-      </div>
-
-      <div class="video-block">
-        <h3 class="media-title" id="apartment-video">Apartment reconstruction video</h3>
-        <figure>
-          <video controls playsinline preload="none" width="1440" height="448"
-            poster="pics/reconstructions/apartment-video-poster.webp" aria-labelledby="apartment-video" aria-describedby="video-caption">
-            <source src="experiments/results/scannetpp_v2/pointcloud_videos/c0f5742640.mp4" type="video/mp4" />
-          </video>
-          <figcaption id="video-caption">
-            <span>From left to right, nvblox reconstructs the apartment with raw sensor depth, globally aligned depth and regionally aligned depth.</span>
-            <a href="experiments/results/scannetpp_v2/pointcloud_videos/c0f5742640.mp4">Open MP4</a>
-          </figcaption>
-        </figure>
-      </div>
+      <h2 id="real-title">Real-world trials</h2>
+      <p class="lead">Glass doors in a bedroom and two building lobbies, reconstructed from a handheld RGB-D sequence.</p>
+      <figure class="paper-figure">
+        <a class="figure-link" href="pics/reconstruction.jpg" aria-label="Enlarge the real-world reconstruction comparison">
+          <img src="pics/reconstruction.jpg" width="2728" height="1827" loading="lazy"
+            alt="Three real-world scenes. Left: reconstruction from sensor depth with holes where the glass doors are. Middle: GlassRecon reconstruction with the glass doors filled in. Right: camera view with the glass outlined in red." />
+        </a>
+      </figure>
     </div>
   </section>
 
-  <section id="navigation" class="section" aria-labelledby="planning-title">
-    <div class="wrap feature-grid">
-      <div class="feature-copy">
-        <h2 id="planning-title">Planning around a glass door</h2>
-        <p>On a campus sequence, we converted each reconstruction into a 2D occupancy map and ran A*. The route on the GlassRecon map goes around the door. On the raw-sensor map it crosses the glass.</p>
-        <p class="method-note" id="limitations">Glass can still disappear from the map when the depth model sees the background through it.</p>
-      </div>
+  <section id="navigation" class="section tinted" aria-labelledby="planning-title">
+    <div class="wrap">
+      <h2 id="planning-title">Planning around a glass door</h2>
+      <p class="lead">A* on the 2D occupancy map. With raw depth the path goes straight through the glass.</p>
       <figure class="paper-figure">
         <a class="figure-link" href="pics/planning.png" aria-label="Enlarge the two route-planning maps">
           <img src="pics/planning.png" width="1519" height="575" loading="lazy" alt="Two occupancy maps with the same start and goal. The red route detours around the glass door on the GlassRecon map and crosses the doorway on the raw-sensor map." />
         </a>
-        <figcaption>Campus Scene02. GlassRecon is on the left and raw sensor depth is on the right.</figcaption>
+        <figcaption class="two-up"><span>GlassRecon</span><span>Raw sensor</span></figcaption>
       </figure>
     </div>
   </section>
 
-  <section id="dataset" class="section tinted" aria-labelledby="dataset-title">
-    <div class="wrap feature-grid dataset-grid">
-      <div class="feature-copy">
-        <h2 id="dataset-title">GlassRecon dataset</h2>
-        <p>The benchmark contains <strong>917 indoor RGB-D images</strong> with glass masks, camera intrinsics and reference depths. We fit planes to annotated points on surfaces such as window frames to recover depth inside each glass mask.</p>
-        <div class="resource-links">
-          <a href="https://drive.google.com/file/d/1u1ODwddeW04bkQ4oda9vgvbKK8MXTQ5N/view?usp=sharing">Download dataset</a>
-          <a href="https://github.com/jarvisyjw/GlassRecon#evaluation">Run evaluation</a>
-        </div>
-      </div>
-      <figure class="paper-figure">
-        <a class="figure-link" href="pics/teaser.jpg" aria-label="Enlarge the glass-depth examples and point clouds">
-          <img src="pics/teaser.jpg" width="2936" height="1329" loading="lazy"
-            alt="Four indoor glass scenes with RGB, measured depth, reference depth and GlassRecon depth. Two point clouds show how the depth choice changes the reconstructed window." />
-        </a>
-        <figcaption>Red boxes mark the glass. The point clouds show what the raw and corrected depths reconstruct in the last example.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section id="citation" class="section" aria-labelledby="citation-title">
+  <section id="dataset" class="section" aria-labelledby="dataset-title">
     <div class="wrap">
-      <h2 id="citation-title">Citation</h2>
+      <h2 id="dataset-title">GlassRecon dataset</h2>
+      <p class="lead"><strong>917</strong> indoor RGB-D images with glass masks and reference depth inside the glass.
+        <a href="https://drive.google.com/file/d/1u1ODwddeW04bkQ4oda9vgvbKK8MXTQ5N/view?usp=sharing">Download</a> ·
+        <a href="https://github.com/jarvisyjw/GlassRecon#evaluation">Evaluation code</a></p>
+      <figure class="paper-figure narrow-figure">
+        <a class="figure-link" href="pics/annotation.jpg" aria-label="Enlarge the annotation pipeline figure">
+          <img src="pics/annotation.jpg" width="1701" height="903" loading="lazy"
+            alt="Annotation pipeline: depth points are annotated around the glass, matched to glass masks, and a 3D plane is fitted to produce the reference point cloud and depth map." />
+        </a>
+        <figcaption>Annotate depth points on the frame, match them to glass masks, fit a 3D plane, render the reference depth.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="citation" class="section tinted" aria-labelledby="citation-title">
+    <div class="wrap">
       <div class="code-head">
-        <span class="t">BibTeX</span>
+        <h2 id="citation-title">BibTeX</h2>
         <button class="copy" type="button" data-copy="bibtex" aria-label="Copy BibTeX to clipboard">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           <span>Copy</span>
@@ -280,7 +259,7 @@
 
 <footer>
   <div class="wrap">
-    <p><strong>GlassRecon</strong> · Shenzhen Key Laboratory of Robotics and Computer Vision, SUSTech</p>
+    <p>Annotations and evaluation code by Jiamin Zheng. Page source on <a href="https://github.com/jarvisyjw/GlassRecon">GitHub</a>.</p>
   </div>
 </footer>
 
@@ -334,7 +313,8 @@
         event.preventDefault();
         fullImage.src = link.href;
         fullImage.alt = link.querySelector("img").alt;
-        document.getElementById("lightbox-cap").textContent = link.closest("figure").querySelector("figcaption").textContent.trim();
+        const cap = link.closest("figure").querySelector("figcaption");
+        document.getElementById("lightbox-cap").textContent = cap ? cap.textContent.trim() : "";
         dialog.showModal();
       });
     }
